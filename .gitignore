@@ -22,3 +22,4 @@ models/stored_models/*
 !models/stored_models/.gitkeep
 visualization/storage/*
 !visualization/stored_models/.gitkeep
+model_runs/*
