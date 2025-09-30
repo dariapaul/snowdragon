@@ -1,26 +1,26 @@
 # Here are all the important parameters for the data preprocssing
 
 # Set folder location of smp data (pnt format)
-SMP_LOC = "/home/julia/Documents/University/BA/Data/Arctic_updated/"
+SMP_LOC = "/home/dariapaul/work/proj_smp/data/labelled_data/snowdragon_ready/"
 # Set file location of temperature data
 T_LOC = "/home/julia/Documents/University/BA/Data/Arctic/MOSAiC_ICE_Temperature.csv"
 # Set folder name were export files get saved
 EXP_LOC = "data/smp_profiles"
 # Set folder name for evaluation data
-EVAL_LOC = "/home/julia/Documents/University/BA/Archive/evaluation_original_experiments/evaluation/"
+EVAL_LOC = "/home/dariapaul/work/proj_smp/data/labelled_data/snowdragon_ready/evaluation/"
 
 # Example profiles - one for plotting and the folder where they live
-EXAMPLE_SMP_NAME = "S31H0368"
-EXAMPLE_SMP_PATH = "../Data/Arctic_updated/sn_smp_31/exdata/PS122-3_30-42/"
+EXAMPLE_SMP_NAME = "S43M0563"
+EXAMPLE_SMP_PATH = "/home/dariapaul/work/proj_smp/data/labelled_data/PS118/"
 
 # filenames where data, normalized data and preprocessed data is stored
-SMP_ORIGINAL_NPZ = "data/all_smp_profiles_updated.npz" # data/all_smp_profiles.npz
-SMP_NORMALIZED_NPZ = "data/all_smp_profiles_updated_normalized.npz"
-SMP_PREPROCESSED_TXT = "data/preprocessed_data_k5.txt" # data/preprocessed_data.txt
+SMP_ORIGINAL_NPZ = "data/smp_profiles.npz" # data/all_smp_profiles.npz
+SMP_NORMALIZED_NPZ = "data/smp_profiles_normalized.npz"
+SMP_PREPROCESSED_TXT = "data/preprocess_k5.txt" # data/preprocessed_data.txt
 
 # labels used for machine learning / classification
 # excludes ground, surface, unlabelled, rare ones you are not including etc
-USED_LABELS = [6.0, 3.0, 4.0, 12.0, 5.0, 16.0]
+USED_LABELS = [4.0, 5.0, 6.0, 7.0, 8.0, 17.0]
 # simply set this to an empty list if you have no rare labels!
 RARE_LABELS = [17.0]
 
@@ -29,20 +29,14 @@ LABELS = {
     "not_labelled": 0, # DO NOT CHANGE THAT ONE
     "surface": 1, # DO NOT CHANGE THAT ONE
     "ground": 2, # DO NOT CHANGE THAT ONE
-    "dh": 3,
-    "dhid": 4,
-    "mfdh": 5,
-    "rgwp": 6,
-    "df": 7,
-    "if": 8,
-    "ifwp": 9,
+    "ns": 3,
+    "ws": 4,
+    "df": 5,
+    "fc": 6,
+    "dh": 7,
+    "mf": 8,
+    "if": 9,
     "sh": 10,
-    "snow-ice": 11,
-    "dhwp": 12,
-    "mfcl": 13,
-    "mfsl": 14,
-    "mfcr": 15,
-    "pp": 16,
     "rare": 17,
 }
 
@@ -51,20 +45,14 @@ ANTI_LABELS = {
     0: "not_labelled", # DO NOT CHANGE THAT ONE
     1: "surface", # DO NOT CHANGE THAT ONE
     2: "ground", # DO NOT CHANGE THAT ONE
-    3: "dh",
-    4: "dhid",
-    5: "mfdh",
-    6: "rgwp",
-    7: "df",
-    8: "if",
-    9: "ifwp",
+    3: "ns",
+    4: "ws",
+    5: "df",
+    6: "fc",
+    7: "dh",
+    8: "mf",
+    9: "if",
     10: "sh",
-    11: "snow-ice",
-    12: "dhwp",
-    13: "mfcl",
-    14: "mfsl",
-    15: "mfcr",
-    16: "pp",
     17: "rare",
 }
 
@@ -72,20 +60,14 @@ ANTI_LABELS_LONG = {
     0: "Not labelled", # DO NOT CHANGE THAT ONE
     1: "Surface", # DO NOT CHANGE THAT ONE
     2: "Ground", # DO NOT CHANGE THAT ONE
-    3: "Depth Hoar",
-    4: "Depth Hoar\nIndurated",
-    5: "Melted Form\nDepth Hoar",
-    6: "Rounded Grains\nWind Packed",
-    7: "Decomposed\nand Fragmented\nPrecipitation Particles",
-    8: "Ice Formation",
-    9: "Ice Formation\nWind Packed",
+    3: "New Snow",
+    4: "Wind Slab",
+    5: "Fragmented/Rounded Grains",
+    6: "Faceted Grains",
+    7: "Depth Hoar",
+    8: "Melt-freeze Forms",
+    9: "Ice Formation",
     10: "Surface Hoar",
-    11: "Snow Ice",
-    12: "Depth Hoar\nWind Packed",
-    13: "Melted Form\nClustered Rounded Grains",
-    14: "Melted Form\nSlush",
-    15: "Melt-freeze\nCrust",
-    16: "Precipitation\nParticles",
     17: "Rare",
 }
 
@@ -102,11 +84,11 @@ COLORS = {
     9: "lightgreen",
     10: "orange",
     11: "paleturquoise", #afeeee
-    12: "gold", #ffd700
-    13: "orchid",
-    14: "fuchsia",
-    15: "saddlebrown",
-    16: "green", #2ca02c
+    # 12: "gold", #ffd700
+    # 13: "orchid",
+    # 14: "fuchsia",
+    # 15: "saddlebrown",
+    # 16: "green", #2ca02c
     17: "blue", #0000ff
 }
 
